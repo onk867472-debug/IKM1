@@ -1,0 +1,10 @@
+{
+  "name": "Perangkat IKM Kelas IV – SDN Sintung Barat",
+  "short_name": "Perangkat IKM",
+  "description": "Aplikasi Perangkat IKM Kelas IV SDN Sintung Barat",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1565e8",
+  "orientation": "any"
+}

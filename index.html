@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Perangkat IKM Kelas IV – SDN Sintung Barat</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1565e8" />
+  <style>
+    :root {
+      --primary: #1565e8;
+      --primary-dark: #0f4db8;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #e0ecff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 1.35rem; font-weight: 700; }
+    header p { font-size: 0.9rem; opacity: 0.92; margin-top: 2px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    nav.tabs button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    nav.tabs button:hover { background: var(--accent); border-color: var(--primary); }
+    nav.tabs button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .toolbar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .toolbar .badge {
+      background: var(--accent);
+      color: var(--primary-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      overflow-x: auto;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat-box .num { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.85rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+    tr:nth-child(even) td { background: #fafcff; }
+    .empty { text-align: center; color: var(--muted); padding: 24px; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 20px 10px 30px;
+    }
+    @media print {
+      header, nav.tabs, .toolbar, footer { display: none !important; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aplikasi Perangkat IKM Kelas IV – SDN Sintung Barat</h1>
+    <p>Tahun Pelajaran 2026/2027 • Fase B • Guru: Hurman • Kabupaten Lombok Tengah, NTB</p>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" id="tabs"></nav>
+
+    <div id="home-view" class="card" style="display:none; margin-bottom:16px;">
+      <h2 style="font-size:1.1rem; margin-bottom:10px;">Ringkasan Data Perangkat IKM</h2>
+      <div class="stats-grid" id="stats-grid"></div>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        Pilih tab di atas untuk melihat data Capaian Pembelajaran (CP), ATP, Modul Ajar (RPM), Kisi-Kisi, Bank Soal STS/SAS, Jadwal Pelajaran, Kegiatan Kalender, Alokasi Waktu, Data Siswa, dan Rekap Nilai Rapor. Gunakan kotak pencarian untuk memfilter baris secara instan.
+      </p>
+    </div>
+
+    <div id="table-view" style="display:none;">
+      <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Cari kata kunci di tabel ini..." />
+        <span class="badge" id="row-count">0 baris</span>
+        <button onclick="window.print()" style="padding:8px 14px; border:1px solid var(--border); background:#fff; border-radius:8px; cursor:pointer;">Cetak</button>
+      </div>
+      <div class="card">
+        <table id="data-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <div id="empty-msg" class="empty" style="display:none;">Tidak ada data yang cocok.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Perangkat IKM Kelas IV SDN Sintung Barat • Dibuat untuk GitHub Pages & PWA
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const SECTIONS = [
+      { id: 'home', label: 'Dasbor' },
+      { id: 'cp', label: 'CP' },
+      { id: 'atp', label: 'ATP' },
+      { id: 'rpm', label: 'Modul Ajar / RPM' },
+      { id: 'kisi', label: 'Kisi-Kisi' },
+      { id: 'soal', label: 'Bank Soal' },
+      { id: 'jadwal', label: 'Jadwal' },
+      { id: 'kegiatan', label: 'Kalender / Kegiatan' },
+      { id: 'alokasi', label: 'Alokasi JP' },
+      { id: 'siswa', label: 'Data Siswa' },
+      { id: 'rekap_nilai', label: 'Rekap Nilai' }
+    ];
+
+    const APP_DATA = window.APP_DATA || {};
+    let currentTab = 'home';
+
+    const tabsEl = document.getElementById('tabs');
+    const homeView = document.getElementById('home-view');
+    const tableView = document.getElementById('table-view');
+    const searchInput = document.getElementById('search-input');
+    const rowCount = document.getElementById('row-count');
+    const thead = document.getElementById('table-head');
+    const tbody = document.getElementById('table-body');
+    const emptyMsg = document.getElementById('empty-msg');
+    const statsGrid = document.getElementById('stats-grid');
+
+    function renderStats() {
+      const items = [
+        { k: 'cp', lbl: 'Capaian Pembelajaran' },
+        { k: 'atp', lbl: 'Baris ATP / TP' },
+        { k: 'rpm', lbl: 'Modul Ajar (RPM)' },
+        { k: 'kisi', lbl: 'Kisi-Kisi Asesmen' },
+        { k: 'soal', lbl: 'Bank Soal STS/SAS' },
+        { k: 'siswa', lbl: 'Data Siswa' }
+      ];
+      statsGrid.innerHTML = items.map(it => {
+        const count = (APP_DATA[it.k] || []).length;
+        return `<div class="stat-box"><div class="num">${count}</div><div class="lbl">${it.lbl}</div></div>`;
+      }).join('');
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = SECTIONS.map(s =>
+        `<button class="${s.id === currentTab ? 'active' : ''}" data-id="${s.id}">${s.label}</button>`
+      ).join('');
+      tabsEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.dataset.id;
+          searchInput.value = '';
+          renderTabs();
+          renderContent();
+        });
+      });
+    }
+
+    function renderTable(rows) {
+      if (!rows || rows.length === 0) {
+        thead.innerHTML = '';
+        tbody.innerHTML = '';
+        rowCount.textContent = '0 baris';
+        emptyMsg.style.display = 'block';
+        return;
+      }
+      emptyMsg.style.display = 'none';
+      const cols = Object.keys(rows[0]).slice(0, 12);
+      thead.innerHTML = '<tr>' + cols.map(c => `<th>${escapeHtml(c)}</th>`).join('') + '</tr>';
+      tbody.innerHTML = rows.map(r =>
+        '<tr>' + cols.map(c => `<td>${escapeHtml(String(r[c] ?? ''))}</td>`).join('') + '</tr>'
+      ).join('');
+      rowCount.textContent = `${rows.length} baris`;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderContent() {
+      if (currentTab === 'home') {
+        homeView.style.display = 'block';
+        tableView.style.display = 'none';
+        renderStats();
+      } else {
+        homeView.style.display = 'none';
+        tableView.style.display = 'block';
+        const q = searchInput.value.trim().toLowerCase();
+        let rows = APP_DATA[currentTab] || [];
+        if (q) {
+          rows = rows.filter(r => Object.values(r).some(v => String(v).toLowerCase().includes(q)));
+        }
+        renderTable(rows);
+      }
+    }
+
+    searchInput.addEventListener('input', renderContent);
+    renderTabs();
+    renderContent();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
